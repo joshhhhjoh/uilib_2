@@ -1,9 +1,22 @@
 UiLib = {}
-Themes = {Dark = {
+Themes = {
+ Dark = {
 	Color1 = Color3.fromRGB(65, 65, 65),
 	Color2 = Color3.fromRGB(54, 54, 54),
-	ButtonColor1 = Color3.fromRGB(161,161,161)
-}}
+	TextColor = Color3.fromRGB(161,161,161),
+	GlowColor = Color3.fromRGB(255,255,255)
+	
+	},
+	
+	Uranium = {
+		Color1  = Color3.fromRGB(0,0,0),
+		Color2 = Color3.fromRGB(123, 255, 0),
+		TextColor = Color3.fromRGB(123,255,0),
+		GlowColor = Color3.fromRGB(123,255,0)
+	}
+}
+
+local Theme = Themes.Dark
 
 
 local Section = Instance.new("Frame")
@@ -46,14 +59,14 @@ local UIListLayout_5 = Instance.new("UIListLayout")
 
 	WindowFrame.Name = "Window"
 	WindowFrame.Parent = GUI
-	WindowFrame.BackgroundColor3 = Themes.Dark.Color1
+	WindowFrame.BackgroundColor3 = Theme.Color1
 	WindowFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	WindowFrame.BorderSizePixel = 0
 	WindowFrame.Position = UDim2.new(0.5, 0, 0.200000003, 0)
 	WindowFrame.Size = UDim2.new(0, 350, 0, 450)
 	WindowFrame.Visible = true
 	
-	stroke.Color = Color3.fromRGB(255, 255, 255)
+	stroke.Color = Theme.GlowColor
 	stroke.Thickness = 2.3
 	stroke.Transparency = 0.87
 	stroke.Parent = WindowFrame
@@ -68,14 +81,14 @@ local UIListLayout_5 = Instance.new("UIListLayout")
 	
 	TopBar.Name = "TopBar"
 	TopBar.Parent = WindowFrame
-	TopBar.BackgroundColor3 = Themes.Dark.Color2
+	TopBar.BackgroundColor3 = Theme.Color2
 	TopBar.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	TopBar.BorderSizePixel = 0
 	TopBar.Position = UDim2.new(0,0,0,0)
 	TopBar.Size = UDim2.new(1, 0, 0.0500000007, 0)
 	TopBar.ZIndex = 3
 	
-	stroke2.Color = Color3.fromRGB(255, 255, 255)
+	stroke2.Color = Theme.GlowColor
 	stroke2.Thickness = 1
 	stroke2.Transparency = 0.74
 	stroke2.Parent = TopBar
@@ -89,7 +102,7 @@ local UIListLayout_5 = Instance.new("UIListLayout")
 	ScriptName.Size = UDim2.new(0.349999994, 0, 1, 0)
 	ScriptName.Font = Enum.Font.Cartoon
 	ScriptName.Text = name
-	ScriptName.TextColor3 = Color3.fromRGB(255, 255, 255)
+	ScriptName.TextColor3 = Theme.TextColor
 	ScriptName.TextSize = 16.000
 	ScriptName.TextXAlignment = Enum.TextXAlignment.Left
 	
@@ -107,7 +120,7 @@ local UIListLayout_5 = Instance.new("UIListLayout")
 	CloseButton.Size = UDim2.new(0.0799999982, 0, 1, 0)
 	CloseButton.Font = Enum.Font.SourceSans
 	CloseButton.Text = "X"
-	CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+	CloseButton.TextColor3 = Theme.TextColor
 	CloseButton.TextScaled = true
 	CloseButton.TextSize = 14.000
 	CloseButton.TextWrapped = true
@@ -119,7 +132,7 @@ local UIListLayout_5 = Instance.new("UIListLayout")
 	Tabs.Name = "Tabs"
 	Tabs.Parent = WindowFrame
 	Tabs.Active = true
-	Tabs.BackgroundColor3 = Color3.fromRGB(54, 54, 54)
+	Tabs.BackgroundColor3 = Theme.Color2
 	Tabs.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	Tabs.BorderSizePixel = 0
 	Tabs.Position = UDim2.new(0, 0, 0.0759999976, 0)
@@ -149,17 +162,17 @@ function UiLib.NavButton(txt)
 	
 	TabButton.Name = "TabButton"
 	TabButton.Parent = Window.Tabs
-	TabButton.BackgroundColor3 = Color3.fromRGB(161, 161, 161)
+	TabButton.BackgroundColor3 = Theme.Color1
 	TabButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	TabButton.BorderSizePixel = 0
 	TabButton.Size = UDim2.new(0, 49, 0, 21)
 	TabButton.Font = Enum.Font.SourceSans
 	TabButton.Text = txt
-	TabButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+	TabButton.TextColor3 = Theme.TextColor
 	TabButton.TextSize = 14.000
 	TabButton.TextWrapped = true
 	
-	stroke.Color = Color3.fromRGB(255, 255, 255)
+	stroke.Color = Theme.GlowColor
 	stroke.Thickness = 0.8
 	stroke.Transparency = 0.1
 	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
@@ -183,14 +196,14 @@ function UiLib.Tab(txt)
 	UiPadding.Parent = TabFrame
 	UiPadding.PaddingTop = UDim.new(0, 6)
 	
-	stroke.Color = Color3.fromRGB(255, 255, 255)
+	stroke.Color = Theme.GlowColor
 	stroke.Thickness = 0.9
 	stroke.Transparency = 0.87
 	stroke.Parent = TabFrame
 	
 	TabFrame.Parent = Tab
 	TabFrame.Active = true
-	TabFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	TabFrame.BackgroundColor3 = Theme.Color2
 	TabFrame.BackgroundTransparency = 1.000
 	TabFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	TabFrame.BorderSizePixel = 0
@@ -216,7 +229,7 @@ function UiLib.Section(txt, tab)
 	
 	Section.Name = "Section"
 	Section.Parent = tab
-	Section.BackgroundColor3 = Color3.fromRGB(52, 52, 52)
+	Section.BackgroundColor3 = Theme.Color1
 	Section.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	Section.BorderSizePixel = 0
 	Section.Position = UDim2.new(0, 0, 0.0500000007, 90)
@@ -228,23 +241,30 @@ end
 function UiLib.Button(txt,sec, callback)
 	local Button = Instance.new("Frame")
 	local ButtonElement = Instance.new("TextButton")
+	local stroke = Instance.new("UIStroke")
+	
+	stroke.Color = Theme.GlowColor
+	stroke.Thickness = 0.8
+	stroke.Transparency = 0.1
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = ButtonElement
 	
 	Button.Name = "Button"
 	Button.Parent = sec
-	Button.BackgroundColor3 = Color3.fromRGB(161, 161, 161)
+	Button.BackgroundColor3 = Theme.Color1
 	Button.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	Button.BorderSizePixel = 0
 	Button.Size = UDim2.new(0.200000003, 0, 0, 20)
 
 	ButtonElement.Name = "ButtonElement"
 	ButtonElement.Parent = Button
-	ButtonElement.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	ButtonElement.BackgroundColor3 = Theme.Color2
 	ButtonElement.BackgroundTransparency = 1.000
 	ButtonElement.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	ButtonElement.BorderSizePixel = 0
 	ButtonElement.Size = UDim2.new(1, 0, 1, 0)
 	ButtonElement.Font = Enum.Font.SourceSans
-	ButtonElement.TextColor3 = Color3.fromRGB(255, 255, 255)
+	ButtonElement.TextColor3 = Theme.TextColor
 	ButtonElement.TextSize = 14.000
 	ButtonElement.TextWrapped = true
 	ButtonElement.Text = txt
@@ -276,7 +296,7 @@ function UiLib.Label(txt, sec)
 	LabelElement.BorderSizePixel = 0
 	LabelElement.Size = UDim2.new(1, 0, 1, 0)
 	LabelElement.Font = Enum.Font.SourceSans
-	LabelElement.TextColor3 = Color3.fromRGB(255, 255, 255)
+	LabelElement.TextColor3 = Theme.TextColor
 	LabelElement.TextSize = 16.000
 	LabelElement.Text = txt
 	LabelElement.TextXAlignment = Enum.TextXAlignment.Left
