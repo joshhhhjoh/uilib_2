@@ -111,6 +111,10 @@ local UIListLayout_5 = Instance.new("UIListLayout")
 	CloseButton.TextScaled = true
 	CloseButton.TextSize = 14.000
 	CloseButton.TextWrapped = true
+	CloseButton.MouseButton1Click:connect(function()
+		GUI:Destroy()
+	end)
+	
 	
 	Tabs.Name = "Tabs"
 	Tabs.Parent = WindowFrame
